@@ -7,6 +7,7 @@ Mỗi lượt gửi yêu cầu cho agent (phần A, B, C) ghi một dòng; cột
 | 1 | A | `8a5fbf3` | Agent task (AI-2) | `src/filters.js` | tests 14, pass 7, fail 7 | Giữ | Diff chỉ thay thân `filterByStatus` trong `src/filters.js`; ba test A qua, bảy lỗi còn lại thuộc B/C/D. `node -e` kiểm tra status thiếu/null/số/không hợp lệ, `' Done '`, `'ACTIVE'`, `done` chỉ nhận `true`, mảng mới và danh sách gốc không đổi; tất cả qua. |
 | 2 | B | `4f0d1a1` | Agent task (AI-2) | `src/report.js` | tests 14, pass 9, fail 5 | Giữ | Diff chỉ thay thân hàm trong `src/report.js`; cả hai test B qua, năm lỗi còn lại thuộc C/D. Ca `node -e` kiểm tra hạn hôm nay, dữ liệu `done`/assignee/due bất thường, lỗi `now` và danh sách gốc; qua. Cùng thời điểm được kiểm tra với `TZ=America/Los_Angeles` và `TZ=Asia/Tokyo`, kết quả theo đúng ngày địa phương. |
 | 3 | C | `c51efe1` | Agent task (AI-2) | `src/tasks.js` | tests 14, pass 12, fail 2 | Giữ | Diff chỉ thay thân `renameTask`; ba test C qua, hai lỗi còn lại thuộc D. `node -e` xác nhận trim đúng, độ dài 60 được nhận/61 bị từ chối, kiểu dữ liệu không hợp lệ và mã vắng báo đúng lỗi, danh sách và việc đầu vào giữ nguyên. |
+| - | D | `d44144e` | Không dùng agent | `src/tabs.js` (tự viết) | tests 14, pass 14, fail 0 | Giữ | Dòng thẻ dùng `filterByStatus` để đếm; test suite và ca `ACTIVE`/status không hợp lệ, dữ liệu `done` không phải boolean đều cho kết quả đúng. |
 
 ## Yêu cầu đã gửi
 
